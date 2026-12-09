@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dcvulncheck"
+version = "1.0.0"
+description = "Check the domain controllers themselves: whether they still hand out TGTs without a PAC (noPac), whether a Windows Server 2025 DC makes OU-level create rights a path to Domain Admin (BadSuccessor), whether they run an unsupported Windows, whether RODCs cache admin passwords, whether something that is not a DC holds DC rights, and what the GPOs on SYSVOL actually configure on them."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "active-directory", "domain-controller", "nopac", "badsuccessor", "zerologon", "ntlmv1", "rodc", "gpo"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/DCVulnCheck"
+Issues = "https://github.com/BegdeBekir/DCVulnCheck/issues"
+
+[project.scripts]
+dcvulncheck = "dcvulncheck.cli:main"
+
+[tool.setuptools]
+packages = ["dcvulncheck"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
