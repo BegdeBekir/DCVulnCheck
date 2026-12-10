@@ -4,6 +4,10 @@
 
 **Check the domain controllers themselves: whether they still hand out TGTs without a PAC (noPac), whether a Windows Server 2025 DC makes OU-level create rights a path to Domain Admin (BadSuccessor), whether they run an unsupported Windows, whether RODCs cache admin passwords, whether something that is not a DC holds DC rights, and what the GPOs on SYSVOL actually configure on them.**
 
+![DCVulnCheck — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 Things that live on or around the DCs and that the single-topic tools do not judge. Each check reads what Windows
 stores, nothing is attacked:
 

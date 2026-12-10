@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1035" height="618" viewBox="0 0 1035 618" role="img" aria-label="dcvulncheck — network lab (Samba AD + services)">
+<rect width="1035" height="618" rx="10" fill="#0d1117"/>
+<rect width="1035" height="30" rx="10" fill="#161b22"/><rect y="20" width="1035" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="517" y="19" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">dcvulncheck — network lab (Samba AD + services)</text>
+<g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" xml:space="preserve" style="white-space:pre">
+<text x="20" y="62"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#e6edf3">dcvulncheck --from scan.json -u auditor -p '***' -d lab.local</tspan></text>
+<text x="20" y="89"><tspan fill="#79c0ff" font-weight="bold">KIND    NAME                         DETAIL                                                        STATUS</tspan></text>
+<text x="20" y="107"><tspan fill="#484f58">------  ---------------------------  ------------------------------------------------------------  ---------------------------</tspan></text>
+<text x="20" y="125"><tspan fill="#c9d1d9">dc      dc01.lab.local               Samba-4.19.5-Ubuntu 6.1 (7600)                                unknown</tspan></text>
+<text x="20" y="143"><tspan fill="#c9d1d9">dc      fakedc01.lab.local           ?                                                             not a DC (no NTDS Settings)</tspan></text>
+<text x="20" y="161"><tspan fill="#c9d1d9">policy  GPOs applying to the DCs     Default Domain Controllers Policy, WSUS Clients, Default Do…  info</tspan></text>
+<text x="20" y="179"><tspan fill="#c9d1d9">policy  VulnerableChannelAllowList   O:SYG:SYD:(A;;RC;;;DC)                                        weak</tspan></text>
+<text x="20" y="197"><tspan fill="#c9d1d9">policy  NoLMHash                     0                                                             weak</tspan></text>
+<text x="20" y="215"><tspan fill="#c9d1d9">policy  RestrictAnonymousSAM         1                                                             ok</tspan></text>
+<text x="20" y="233"><tspan fill="#c9d1d9">policy  LmCompatibilityLevel         1                                                             weak</tspan></text>
+<text x="20" y="251"><tspan fill="#c9d1d9">policy  LSAAnonymousNameLookup       1                                                             weak</tspan></text>
+<text x="20" y="269"><tspan fill="#c9d1d9">right   SeBackupPrivilege            BUILTIN\Administrators, Backup Operators                      ok</tspan></text>
+<text x="20" y="287"><tspan fill="#c9d1d9">right   SeEnableDelegationPrivilege  BUILTIN\Administrators, Domain Users                          weak</tspan></text>
+<text x="20" y="305"><tspan fill="#c9d1d9">right   SeDebugPrivilege             BUILTIN\Administrators, LAB\helpdesk                          weak</tspan></text>
+<text x="20" y="323"><tspan fill="#c9d1d9">right   SeInteractiveLogonRight      BUILTIN\Administrators, Backup Operators, Enterprise Domain…  ok</tspan></text>
+<text x="20" y="341"><tspan fill="#c9d1d9">nopac   dc01.lab.local               TGT 1106 bytes with PAC, 1106 bytes when asked for none (PA…  patched</tspan></text>
+<text x="20" y="359"><tspan fill="#c9d1d9">nopac   10.77.0.20                   KDC: [Errno 111] Connection refused                           inconclusive</tspan></text>
+<text x="20" y="377"><tspan fill="#c9d1d9">nopac   10.77.0.21                   KDC: [Errno 111] Connection refused                           inconclusive</tspan></text>
+<text x="20" y="395"><tspan fill="#c9d1d9">nopac   10.77.0.100                  KDC: [Errno 111] Connection refused                           inconclusive</tspan></text>
+<text x="20" y="431"><tspan fill="#79c0ff" font-weight="bold">SEVERITY  TARGET          FINDING</tspan></text>
+<text x="20" y="449"><tspan fill="#484f58">--------  --------------  ------------------------------------------------------------------------</tspan></text>
+<text x="20" y="467"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.10:445  Accounts exempted from ZeroLogon protection (VulnerableChannelAllowList)</tspan></text>
+<text x="20" y="485"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.10:389  1 computer account(s) flagged as DC that are not domain controllers</tspan></text>
+<text x="20" y="503"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.10:445  Group Policy allows LM / NTLMv1 authentication</tspan></text>
+<text x="20" y="521"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.10:445  SeEnableDelegationPrivilege granted to non-admins on the DCs</tspan></text>
+<text x="20" y="539"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.10:445  SeDebugPrivilege granted to non-admins on the DCs</tspan></text>
+<text x="20" y="557"><tspan fill="#f5d547" font-weight="bold">MEDIUM</tspan><tspan fill="#c9d1d9">    10.77.0.10:445  LM hashes stored for new passwords (NoLMHash = 0)</tspan></text>
+<text x="20" y="575"><tspan fill="#f5d547" font-weight="bold">MEDIUM</tspan><tspan fill="#c9d1d9">    10.77.0.10:445  Anonymous SID / name translation allowed on the DCs</tspan></text>
+<text x="20" y="593"><tspan fill="#5dade2" font-weight="bold">LOW</tspan><tspan fill="#c9d1d9">       10.77.0.10:389  1 server object(s) in Sites without NTDS Settings</tspan></text>
+</g>
+</svg>
